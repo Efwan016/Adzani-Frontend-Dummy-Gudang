@@ -5,7 +5,7 @@ export const productSchema = z.object({
   price: z.coerce.number().min(1, "Price must be greater than zero."),
   about: z.string().min(10, "About must be at least 10 characters."),
   category_id: z.coerce.number().min(1, "Category is required."),
-  is_popular: z.coerce.boolean().default(false),
+  is_popular: z.coerce.boolean(),
   
   thumbnail: z
     .custom<File>((file) => file instanceof File, "Thumbnail is required")

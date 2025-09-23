@@ -4,8 +4,8 @@ import { useFetchCategories } from "../../hooks/useCategories";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AxiosError } from "axios";
-import { ApiErrorResponse } from "../../types/types"; 
-import { Link,   } from "react-router-dom";
+import { ApiErrorResponse } from "../../types/types";
+import { Link, } from "react-router-dom";
 import { useRef, useState } from "react";
 import { ProductFormData, productSchema } from "../../schemas/productSchema";
 import UserProfileCard from "../../components/UserProfileCard";
@@ -13,7 +13,7 @@ import UserProfileCard from "../../components/UserProfileCard";
 const AddProduct = () => {
   const { mutate: createProduct, isPending } = useCreateProduct();
   const { data: categories, isPending: categoriesLoading } =
-    useFetchCategories(); 
+    useFetchCategories();
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [imagePreview, setImagePreview] = useState(
@@ -29,6 +29,9 @@ const AddProduct = () => {
     formState: { errors },
   } = useForm<ProductFormData>({
     resolver: zodResolver(productSchema),
+    defaultValues: {
+      is_popular: false, // ✅ fix -> kasih default biar gak undefined
+    },
   });
 
   const onSubmit = (data: ProductFormData) => {
@@ -69,8 +72,8 @@ const AddProduct = () => {
           <div className="flex items-center gap-6 h-[92px] bg-white w-full rounded-3xl p-[18px]">
             <div className="flex flex-col gap-[6px] w-full">
               <h1 className="font-bold text-2xl">Add New Product</h1>
-               
-                <Link
+
+              <Link
                 to={"/products"}
                 className="flex items-center gap-[6px] text-monday-gray font-semibold"
               >
@@ -80,7 +83,7 @@ const AddProduct = () => {
                   alt="icon"
                 />
                 Manage Products
-                </Link>
+              </Link>
             </div>
             <div className="flex items-center flex-nowrap gap-3">
               <a href="#">
@@ -152,7 +155,7 @@ const AddProduct = () => {
                     }}
                     className="absolute inset-0 opacity-0 cursor-pointer"
                   />
-                </div> 
+                </div>
 
                 <button
                   type="button"
@@ -179,7 +182,9 @@ const AddProduct = () => {
                   Select Popularity
                 </p>
                 <select
-                  {...register("is_popular")}
+                  {...register("is_popular", {
+                    setValueAs: (v) => v === "true", // ✅ convert string ke boolean
+                  })}
                   className="appearance-none w-full h-[72px] font-semibold text-lg outline-none pl-20 pr-6 pb-[14.5px] pt-[32px]"
                 >
                   <option value="true">Popular</option>
@@ -287,7 +292,7 @@ const AddProduct = () => {
                     Product About
                   </p>
                   <textarea
-                  {...register("about")}
+                    {...register("about")}
                     className="appearance-none outline-none w-full font-semibold text-lg leading-[160%]"
                     rows={5}
                     placeholder=""
@@ -299,8 +304,8 @@ const AddProduct = () => {
                 <p className="text-red-500">{errors.about.message}</p>
               )}
               <div className="flex items-center justify-end gap-4">
-              <Link
-                to={"/products"}
+                <Link
+                  to={"/products"}
                   className="btn btn-red font-semibold"
                 >
                   Cancel

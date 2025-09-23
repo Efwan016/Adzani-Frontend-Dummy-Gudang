@@ -19,7 +19,7 @@ export interface Role {
     email: string;
     photo: string;
     phone: string;
-    roles?: string[];
+    roles?: Role[];
     token?: string;
     merchant: import("./merchant").Merchant;
   }
